@@ -1,4 +1,17 @@
-Inventory-Aware Market Making Under Order-Flow Imbalance
+# SKEW
+
+Market microstructure and execution research
+
+![SKEW simulator](preview.png)
+
+## Run locally
+
+Install the dependencies with `python -m pip install -r requirements.txt`, then run `python launch.py` or double-click `SKEW.cmd` on Windows. The terminal opens at http://127.0.0.1:5179/ and runs locally.
+
+- **Simulator** compares inventory-aware and fixed-spread quoting on the same synthetic market path. Each candle groups a fixed number of events.
+- **Experiments** shows the stored results for three order-flow scenarios. Select **Replay** to reproduce a seed with the original parameters.
+
+## Inventory-Aware Market Making Under Order-Flow Imbalance
 
 This project studies whether adjusting market-making quotes based on inventory can reduce risk when market order flow becomes one-sided.
 

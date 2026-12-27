@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SKEW · Trading simulator</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2028%22%20fill%3D%22%23ffc442%22%3E%3Cpath%20d%3D%22M9%202H32L27%208H11L8%2011H20L15%2017H0V12Z%22/%3E%3Cpath%20d%3D%22M23%2011H32V16L23%2026H0L5%2020H21L24%2017H18Z%22/%3E%3C/svg%3E"><link rel=stylesheet href=/style.css>
+<header><strong><svg xmlns="http://www.w3.org/2000/svg" width="32" height="28" viewBox="0 0 32 28" fill="#ffc442"><path d="M9 2H32L27 8H11L8 11H20L15 17H0V12Z"/><path d="M23 11H32V16L23 26H0L5 20H21L24 17H18Z"/></svg>SKEW</strong><nav><button class=active id=sim>Simulator</button><button id=exp>Experiments</button></nav><small id=status>Connecting</small><button class=box id=download>↓　Export CSV</button></header>
+<main id=terminal>
+<section id=ticker></section>
+<div class=layout>
+<div class=charts>
+<section><div class=bar><b>Market price</b><div id=interval></div><button id=quotes title="Show bid and ask lines">Bid / Ask</button><button id=expand title="Expand chart">⛶</button></div>
+<div id=ohlc></div><div class=plot id=price></div>
+<div class=transport><button id=play aria-label="Play or pause">▶</button><button id=next title="Next event">▸Ⅰ</button><input id=seek type=range min=1><span id=count></span><select id=speed aria-label="Playback speed"><option>1x</option><option selected>5x</option><option>20x</option></select></div></section>
+<section><div id=metric class=bar></div><div id=legend></div><div class=plot id=performance></div></section>
+</div>
+<section class=tape><div class=bar><b>Recent trades</b><span id=fills></span></div><div class=row><span>Price</span><span>Size</span><span>Step</span></div><div id=trades></div></section>
+<section class=settings><div class=bar><b>Simulation</b><button id=reset>↺ Reset</button></div>
+<form id=config><label>Quoting strategy<select id=strategy><option>Inventory aware</option><option>Fixed spread</option></select></label>
+<div id=bidask></div>
+<label>Buy probability <output id=prob></output><input name=buy type=range min=0 max=100 value=50></label><div class=ends><span>Sell pressure</span><span>Buy pressure</span></div>
+<div id=fields></div><button class=primary id=run>Run simulation</button><div id=note></div>
+</form></section></div></main>
+<main hidden id=research><section><div class=bar id=scenarios></div><article id=analysisPanel></article></section></main>
+<script src=/app.js></script></html>
