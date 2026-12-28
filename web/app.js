@@ -89,15 +89,19 @@ function refresh(){
 }
 form.oninput=refresh
 $('strategy').onchange=draw
+async function localSimulation(q){
+ const res=await fetch('/simulate?'+q)
+ if(!res.ok)throw Error()
+ return res.json()
+}
 async function run(){
  stop();const token=++revision,q=new URLSearchParams(new FormData(form)).toString()
  $('status').textContent='Computing…'
  try{
- const res=await fetch('/simulate?'+q);if(!res.ok)throw Error()
- const result=await res.json();if(token!==revision)return
+ const result=window.browserSimulation ? await browserSimulation(q) : await localSimulation(q);if(token!==revision)return
  data=result;params=q;$('seek').value=$('seek').max=data[0].rows.length
  $('status').textContent='Engine ready';refresh();draw()
- }catch{if(token===revision)$('status').textContent='Simulation failed'}
+ }catch{if(token===revision){$('status').textContent='Simulation failed';$('note').textContent='Check your connection and run again.'}}
 }
 form.onsubmit=e=>{e.preventDefault();run()}
 $('reset').onclick=()=>{form.reset();run()}
@@ -115,7 +119,7 @@ $('exp').onclick=async()=>{
  show(true)
  if(!experiments.length){
  try{
- const res=await fetch('/results.csv')
+ const res=await fetch('results.csv')
  if(!res.ok)throw Error()
  experiments=(await res.text()).trim().split(/\r?\n/).slice(1).map(l=>l.split(','))
  }catch{$('analysisPanel').textContent='Unable to load results. Click Experiments to retry.';return}
@@ -141,7 +145,7 @@ $('analysisPanel').onclick=e=>{
 }
 $('download').onclick=()=>{
  const a=document.createElement('a')
- if(!$('research').hidden){a.href='/results.csv';a.download='experiments.csv'}
+ if(!$('research').hidden){a.href='results.csv';a.download='experiments.csv'}
  else{
  if(!data)return
  const rows=data[$('strategy').selectedIndex].rows
