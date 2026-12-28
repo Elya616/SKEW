@@ -1,5 +1,7 @@
 # SKEW
 
+[Open SKEW in your browser](https://skewlab.pages.dev/)
+
 Market microstructure and execution research
 
 ![SKEW simulator](preview.png)

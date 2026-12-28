@@ -128,6 +128,10 @@ $('exp').onclick=async()=>{
 }
 tabs('scenarios',['Balanced · 50% buy','Buy pressure · 70%','Sell pressure · 30%'],0,i=>{scenario=i;report()})
 function report(){
+ if(!experiments.length){
+  $('analysisPanel').textContent='Loading experiment results…'
+  return
+ }
  const sets=['no_trading','fixed_spread','inventory_aware'].map(k=>experiments.filter(r=>r[3]===k&&+r[1]*100===probs[scenario]))
  const mean=sets.map(a=>metrics.map((_,i)=>a.reduce((s,r)=>s+Number(r[i+4]),0)/a.length))
  const table=(head,rows)=>'<table><thead><tr>'+head.map(l=>'<th>'+l+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
